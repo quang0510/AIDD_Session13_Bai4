@@ -1,0 +1,22 @@
+=== Finding 1 (POST /api/bookings with 2MB title) ===
+HTTP 413: {"error":"Dữ liệu gửi lên quá lớn"}
+Saved title length in DB: 0 bytes
+
+=== Finding 2 (POST repeatWeekly weeks=100) ===
+HTTP 400: {"error":"Số tuần lặp phải là số nguyên từ 2 đến 12"}
+
+=== Finding 3 (GET /api/bookings?owner=SQLi) ===
+HTTP 200: []
+
+=== Finding 4 (PATCH cancel Ha booking without auth) ===
+Target booking: id=3, owner=Hà, title=Phỏng vấn
+HTTP 200: {"ok":true,"id":3,"status":"cancelled","cancelledIds":[3]}
+
+=== Finding 6 (POST past date 2020-01-01) ===
+HTTP 201: {"ok":true}
+
+=== Finding 7 (PATCH cancel already-cancelled booking) ===
+HTTP 200: {"ok":true,"id":3,"status":"cancelled","cancelledIds":[]}
+
+=== Finding 8 (POST non-existent roomId=9999) ===
+HTTP 400: {"error":"Thông tin chưa hợp lệ"}
